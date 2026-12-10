@@ -1,0 +1,5 @@
+# CODEOWNERS — Pulso Financeiro
+# Baseline A34: o diretório de workflows tem dono — mudança em workflow
+# passa por revisão do mantenedor.
+.github/ @ManoelVictorD
+* @ManoelVictorD
