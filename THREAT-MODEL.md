@@ -103,3 +103,9 @@ testes adversários).
 **Nenhuma.** Nenhum item obrigatório da baseline está em NÃO PASSA. Se um
 item não puder ser aplicado, ele é corrigido — nunca registrado como
 exceção sem autorização explícita do Manoel para aquele item específico.
+
+## 6. Histórico de auditoria
+
+| Data | O quê | Resultado |
+| ---- | ----- | --------- |
+| 2026-12-10 | Auditoria dupla pós-publicação (frente 1): SASTID #4 — o Scorecard só reconhece CodeQL como SAST; job `CodeQL (security-extended)` (javascript-typescript) adicionado ao CI e incluído nos contextos exigidos da branch protection | Alerta #4 fecha no próximo run do Scorecard (roda a cada push); CI re-verificado verde no novo HEAD |
