@@ -110,3 +110,10 @@ exceção sem autorização explícita do Manoel para aquele item específico.
 | ---- | ----- | --------- |
 | 2026-12-10 | Auditoria dupla pós-publicação (frente 1): SASTID #4 — o Scorecard só reconhece CodeQL como SAST; job `CodeQL (security-extended)` (javascript-typescript) adicionado ao CI e incluído nos contextos exigidos da branch protection | Alerta #4 fecha no próximo run do Scorecard (roda a cada push); CI re-verificado verde no novo HEAD |
 | 2026-12-10 | Baseline v2.7 (A32): Node 24.22.3 → 24.24.0 (release de segurança de 09/dez/2026, 17 CVEs) — `engines`, CI (`setup-node`) e pages.yml | CI re-verificado verde no novo HEAD |
+
+## Canary token (A49)
+
+- **Status: PLANTADA 11/12/2026.** URL: http://canarytokens.com/traffic/feedback/about/8ivc08y96u9adne0cz58krj7d/index.html — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
+- **Como foi plantada:** token do tipo URL gerado em canarytokens.org em 11/12/2026, com o memo `pulso-financeiro-readme`; URL colada no README (seção Segurança) e registrada aqui.
+- **Gatilho de revisita:** se o alerta não chegar num teste de disparo, revisar o token no canarytokens.org.
+- **NUNCA plantar canary do tipo credencial** (chave falsa): ela tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.

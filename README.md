@@ -83,7 +83,7 @@ three.js, Apache ECharts, WareTrack (padrão de dashboard 3D), OWASP CheatSheetS
 - CSP via `<meta>` (sem diretiva válida só por header) + frame-buster em JS.
 - Console do navegador totalmente silencioso (A39), verificado por leitura real.
 - Ver `SECURITY.md` e `THREAT-MODEL.md`.
-
+- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/traffic/feedback/about/8ivc08y96u9adne0cz58krj7d/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 ## Próximos passos / Roadmap
 
 - Importação de CSV alimentando também o campo 3D e o gráfico de candles (hoje alimenta o resumo).
