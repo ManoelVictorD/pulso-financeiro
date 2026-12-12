@@ -22,8 +22,8 @@ const RowSchema = z.object({
     .trim()
     .toUpperCase()
     .regex(/^[A-Z0-9]{1,12}$/, "ticker inválido"),
-  quantity: z.number().finite().positive().max(1_000_000_000),
-  avgPrice: z.number().finite().positive().max(1_000_000_000),
+  quantity: z.number().finite().positive().max(10_000_000),
+  avgPrice: z.number().finite().positive().max(1_000_000),
 });
 
 export type CsvRow = z.infer<typeof RowSchema>;
@@ -61,6 +61,7 @@ export function parsePortfolioCsv(text: string): CsvImportResult {
     return { rows, errors: ["O arquivo excede 200 KB."], totalValue: 0 };
   }
   const lines = text
+    .replace(/^\uFEFF/, "")
     .split(/\r\n|\n|\r/)
     .map((l) => l.trim())
     .filter((l) => l.length > 0);
@@ -71,12 +72,19 @@ export function parsePortfolioCsv(text: string): CsvImportResult {
   // formato brasileiro ("38,40"), então NUNCA se divide por vírgula
   // quando o cabeçalho usa ponto e vírgula.
   const delimiter = lines[0].includes(";") ? ";" : ",";
-  const splitLine = (line: string): string[] => line.split(delimiter).map((p) => p.trim());
+  const splitLine = (line: string): string[] =>
+    line.split(delimiter).map((p) => {
+      const t = p.trim();
+      return t.length >= 2 && t.startsWith('"') && t.endsWith('"')
+        ? t.slice(1, -1).replace(/""/g, '"').trim()
+        : t;
+    });
   const header = splitLine(lines[0]).map((h) => h.toLowerCase());
-  const hasTicker = header.some((h) => h === "ticker" || h === "ativo" || h === "codigo" || h === "código");
-  const hasQty = header.some((h) => h === "quantidade" || h === "qtd" || h === "quant");
-  const hasPrice = header.some((h) => h.includes("preco") || h.includes("preço") || h === "pm" || h === "valor");
-  if (!hasTicker || !hasQty || !hasPrice) {
+  const idxTicker = header.findIndex((h) => h === "ticker" || h === "ativo" || h === "codigo" || h === "código");
+  const idxQty = header.findIndex((h) => h === "quantidade" || h === "qtd" || h === "quant");
+  const idxPrice = header.findIndex((h) => h.includes("preco") || h.includes("preço") || h === "pm" || h === "valor");
+  const indices = [idxTicker, idxQty, idxPrice];
+  if (indices.some((i) => i < 0) || new Set(indices).size !== 3) {
     return {
       rows,
       errors: ["Cabeçalho não reconhecido. Use: ticker;quantidade;preco_medio"],
@@ -93,15 +101,15 @@ export function parsePortfolioCsv(text: string): CsvImportResult {
       errors.push("Linha ignorada: faltam colunas (ticker, quantidade, preço médio).");
       continue;
     }
-    const qty = parseNumber(parts[1]);
-    const price = parseNumber(parts[2]);
+    const qty = parseNumber(parts[idxQty] ?? "");
+    const price = parseNumber(parts[idxPrice] ?? "");
     if (qty === null || price === null) {
-      errors.push(`Linha ignorada (${parts[0] || "?"}): quantidade ou preço inválido.`);
+      errors.push("Linha ignorada: quantidade ou preço inválido.");
       continue;
     }
-    const parsed = RowSchema.safeParse({ ticker: parts[0], quantity: qty, avgPrice: price });
+    const parsed = RowSchema.safeParse({ ticker: parts[idxTicker], quantity: qty, avgPrice: price });
     if (!parsed.success) {
-      errors.push(`Linha ignorada (${parts[0] || "?"}): dados fora do formato esperado.`);
+      errors.push("Linha ignorada: dados fora do formato esperado.");
       continue;
     }
     if (seen.has(parsed.data.ticker)) {

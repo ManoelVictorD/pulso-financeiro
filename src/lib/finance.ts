@@ -124,6 +124,7 @@ export function cagr(totalRet: number, days: number): number | null {
 
 /** Índice de Sharpe anualizado com taxa livre de risco anual (padrão: CDI 13,75% a.a.). */
 export function sharpe(prices: readonly number[], riskFreeAnnual = 0.1375): number | null {
+  if (!Number.isFinite(riskFreeAnnual) || riskFreeAnnual <= -1) return null;
   const rets = dailyReturns(prices);
   const m = mean(rets);
   const sd = stddev(rets);
@@ -153,6 +154,7 @@ export function growthSeries(
     !Number.isFinite(initial) || !Number.isFinite(monthly) ||
     !Number.isFinite(annualRate) || !Number.isInteger(months) ||
     initial < 0 || monthly < 0 || months < 1 || months > 600 ||
+    initial > 1e12 || monthly > 1e12 ||
     annualRate < -0.9 || annualRate > 5
   ) {
     return [];
@@ -162,6 +164,7 @@ export function growthSeries(
   let value = initial;
   for (let m = 1; m <= months; m++) {
     value = value * (1 + monthlyRate) + monthly;
+    if (!Number.isFinite(value)) return [];
     out.push({ month: m, value });
   }
   return out;
@@ -183,12 +186,14 @@ export function formatPct(value: number | null, digits = 1): string {
 
 /** Gera candles OHLC determinísticos a partir de uma série de fechamentos. */
 export function candlesFromCloses(closes: readonly number[], startDate: Date): Candle[] {
+  if (!(startDate instanceof Date) || Number.isNaN(startDate.getTime())) return [];
   const out: Candle[] = [];
   const d = new Date(startDate.getTime());
   for (let i = 0; i < closes.length; i++) {
     const close = closes[i];
     if (!Number.isFinite(close) || close <= 0) continue;
-    const prev = i > 0 ? closes[i - 1] : close;
+    const prevRaw = i > 0 ? closes[i - 1] : close;
+    const prev = Number.isFinite(prevRaw) && prevRaw > 0 ? prevRaw : close;
     const open = prev;
     const high = Math.max(open, close) * (1 + 0.002);
     const low = Math.min(open, close) * (1 - 0.002);
