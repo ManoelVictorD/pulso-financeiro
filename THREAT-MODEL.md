@@ -113,7 +113,7 @@ exceção sem autorização explícita do Manoel para aquele item específico.
 
 ## Canary token (A49)
 
-- **Status: PLANTADA 11/12/2026.** URL: http://canarytokens.com/traffic/feedback/about/8ivc08y96u9adne0cz58krj7d/index.html — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
+- **Status: PLANTADA 11/12/2026.** URL: https://canarytokens.com/traffic/feedback/about/8ivc08y96u9adne0cz58krj7d/index.html — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
 - **Como foi plantada:** token do tipo URL gerado em canarytokens.org em 11/12/2026, com o memo `pulso-financeiro-readme`; URL colada no README (seção Segurança) e registrada aqui.
 - **Gatilho de revisita:** se o alerta não chegar num teste de disparo, revisar o token no canarytokens.org.
 - **NUNCA plantar canary do tipo credencial** (chave falsa): ela tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.
