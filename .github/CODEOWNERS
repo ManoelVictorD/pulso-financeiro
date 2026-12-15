@@ -3,3 +3,8 @@
 # passa por revisão do mantenedor.
 .github/ @ManoelVictorD
 * @ManoelVictorD
+# A70: config de agente/IDE e codigo executavel — revisao do mantenedor.
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
