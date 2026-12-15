@@ -12,8 +12,12 @@ import App from "./App";
 // então a proteção anti-framing é feita aqui, em JS embutido (nunca
 // inline no HTML — inline viola script-src 'self'). A diretiva
 // frame-ancestors NÃO vai para a <meta> (só vale por header).
-if (window.top && window.top !== window.self) {
-  window.top.location.href = window.self.location.href;
+try {
+  if (window.top && window.top !== window.self) {
+    window.top.location.href = window.self.location.href;
+  }
+} catch {
+  // iframe sandboxed sem allow-top-navigation: não quebrar o render.
 }
 
 const root = document.getElementById("root");
