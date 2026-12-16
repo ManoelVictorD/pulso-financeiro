@@ -19,5 +19,13 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./tests/setup.ts"],
     include: ["tests/**/*.test.{ts,tsx}"],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text-summary'],
+      // Elevação onda 2 (16/12/2026): medido 62,1/57,9/68,7/59,6 — threshold
+      // bloqueante logo abaixo do medido (ratchet, régua só sobe).
+      thresholds: { statements: 60, branches: 55, functions: 66, lines: 57 },
+    },
+
   },
 });

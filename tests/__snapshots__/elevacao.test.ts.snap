@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`elevação onda 2 > snapshot determinístico financeiro 1`] = `
+{
+  "dd": 0.1,
+  "diarios": [
+    0.1,
+    -0.1,
+    0.222222,
+  ],
+  "total": 0.20999999999999996,
+}
+`;

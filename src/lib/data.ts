@@ -40,7 +40,9 @@ export interface Asset {
   seed: number;
 }
 
-export const DAYS = 252; // um ano de pregões
+export const DAYS = 252;
+/** Revisão dos dados de EXEMPLO (fictícios) — frescor onda 2. */
+export const EXAMPLE_DATA_REVIEWED_AT = "2026-12-16"; // um ano de pregões
 
 export const ASSETS: Asset[] = [
   { ticker: "PETR4", name: "Petrobras PN", sector: "Energia", weight: 14, startPrice: 38.4, drift: 0.0009, vol: 0.021, beta: 1.1, seed: 11 },

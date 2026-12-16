@@ -19,6 +19,8 @@
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.182.0",
     "@vitejs/plugin-react": "^5.1.2",
+    "@vitest/coverage-v8": "4.1.12",
+    "axe-core": "4.14.1",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "fast-check": "^4.11.0",
@@ -42,7 +44,12 @@
     "lint": "eslint .",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "a11y-check": "node scripts/a11y-check.mjs --dir dist",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "mutation": "node scripts/mutation-check.mjs",
+    "test:coverage": "vitest run --coverage",
+    "check-frescor": "node scripts/check-frescor.mjs"
   },
   "type": "module",
   "version": "1.0.0"
