@@ -156,3 +156,7 @@ table.data tr.row-selected { background: #2c1c44; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Personalidade onda 2 (16/12/2026): eletrocardiograma da carteira — traço de pulso no topo. */
+body{background-image:repeating-linear-gradient(90deg,transparent 0 71px,rgba(244,114,182,.07) 71px 72px)}
+h1{letter-spacing:-.03em}
