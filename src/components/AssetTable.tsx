@@ -20,7 +20,7 @@ export default function AssetTable() {
           <p className="muted">Os mesmos dados do campo 3D, em texto. Clique numa linha para ver o detalhe.</p>
         </div>
       </div>
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} aria-label="Tabela da carteira (área rolável)">
         <table className="data">
           <caption>Carteira de exemplo: peso, preço atual, retorno no ano e setor de cada ativo</caption>
           <thead>

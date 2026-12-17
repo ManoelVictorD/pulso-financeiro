@@ -2,8 +2,7 @@
  *
  * Identidade "pulso / energia financeira": fundo ameixa profundo (#0f0a18),
  * violeta (#a78bfa) e rosa-pulso (#f472b6) como acentos, verde-menta para
- * ganho e coral para perda. NUNCA as cores da Armadaine (#0A1628 / #00D4B8 /
- * #FFB020) e nunca paleta repetida de outro projeto do programa.
+ * ganho e coral para perda. NUNCA as cores da Armadaine (navy/teal/âmbar) e nunca paleta repetida de outro projeto do programa.
  * Tipografia: Sora (títulos/interface) + JetBrains Mono (números).
  * Contraste: texto #f3eefa sobre #0f0a18 ≈ 15:1 (WCAG AAA); muted #a89bb8
  * sobre #0f0a18 ≈ 7:1 (AAA).
@@ -160,3 +159,8 @@ table.data tr.row-selected { background: #2c1c44; }
 /* Personalidade onda 2 (16/12/2026): eletrocardiograma da carteira — traço de pulso no topo. */
 body{background-image:repeating-linear-gradient(90deg,transparent 0 71px,rgba(244,114,182,.07) 71px 72px)}
 h1{letter-spacing:-.03em}
+/* Grid não pode ser esticado pelo conteúdo mínimo da tabela (mobile). */
+.grid-scene > *, .card, .scene-card { min-width: 0; }
+/* Importação CSV no mobile: input de arquivo nunca estoura o card. */
+.import-row { flex-wrap: wrap; }
+.import-row input[type="file"] { max-width: 100%; min-width: 0; }

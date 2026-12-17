@@ -1,0 +1,31 @@
+{
+  "dir": "dist",
+  "base": "/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "keyText": "Pulso Financeiro",
+  "estados": {
+    "carregando": {
+      "delay": "**/assets/*.js"
+    },
+    "vazio": {
+      "steps": [],
+      "assertText": "Nenhuma carteira importada ainda"
+    },
+    "erro": {
+      "steps": [
+        {
+          "upload": "input[type='file']",
+          "name": "carteira.csv",
+          "content": "ticker;quantidade;preco_medio\nXXX;abc;-1\n"
+        }
+      ],
+      "assertText": "Nenhum ativo válido no arquivo"
+    }
+  },
+  "baseline": "tests/visual/baseline-1440.png",
+  "maxDiffRatio": 0.045,
+  "axeMaxGraves": 0,
+  "overflowMaxPx": 1,
+  "settleMs": 700
+}

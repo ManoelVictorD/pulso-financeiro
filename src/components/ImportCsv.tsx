@@ -14,6 +14,7 @@ export default function ImportCsv() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [result, setResult] = useState<CsvImportResult | null>(null);
   const [fileName, setFileName] = useState("");
+  const [lendo, setLendo] = useState(false);
   const imported = usePulseStore((s) => s.imported);
   const setImported = usePulseStore((s) => s.setImported);
 
@@ -24,12 +25,15 @@ export default function ImportCsv() {
       setResult({ rows: [], errors: ["O arquivo excede 200 KB."], totalValue: 0 });
       return;
     }
+    setLendo(true);
     const reader = new FileReader();
     reader.onload = () => {
+      setLendo(false);
       const text = typeof reader.result === "string" ? reader.result : "";
       setResult(parsePortfolioCsv(text));
     };
     reader.onerror = () => {
+      setLendo(false);
       setResult({ rows: [], errors: ["Não foi possível ler o arquivo. Tente novamente."], totalValue: 0 });
     };
     reader.readAsText(file);
@@ -76,6 +80,17 @@ export default function ImportCsv() {
       </div>
 
       {fileName && <p className="muted small">Arquivo: {fileName}</p>}
+      {lendo && (
+        <p className="muted" data-estado="carregando" role="status" aria-busy="true">
+          Lendo e validando o seu CSV…
+        </p>
+      )}
+      {!result && !lendo && (
+        <p className="muted" data-estado="vazio">
+          Nenhuma carteira importada ainda — a de exemplo continua no resumo. Importe um CSV para
+          ver os seus ativos aqui.
+        </p>
+      )}
 
       {result && (
         <div className="import-result" role="status">

@@ -15,9 +15,17 @@
       content="Pulso Financeiro — sinta o risco da carteira: campo 3D de partículas (tamanho = peso, cor = performance), candles com médias móveis 50/200 e simulador de crescimento de R$ 10 mil. Dados de exemplo."
     />
     <title>Pulso Financeiro — sinta o risco da sua carteira</title>
+      <link rel="stylesheet" href="/carregando.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="estado-carregando" data-estado="carregando" role="status" aria-busy="true" aria-label="Carregando Pulso Financeiro">
+        <p class="status">Carregando o pulso da carteira…</p>
+        <div class="linha" aria-hidden="true"></div>
+        <div class="linha media" aria-hidden="true"></div>
+        <div class="linha curta" aria-hidden="true"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
     <!-- O frame-buster vive em src/main.tsx (script embutido 'self', nunca
          inline: inline viola o CSP script-src 'self' e gera erro no
