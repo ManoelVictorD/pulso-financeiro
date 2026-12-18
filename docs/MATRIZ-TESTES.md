@@ -49,7 +49,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 
 GAPs abertos nesta data (dono Pôti, prazo 2026-12-21): Acessibilidade, Visual/regressão, Performance, Carga, Estresse, Soak, Spike, Pentest, Mutação, Snapshot, Compatibilidade, Dispositivo, Responsivo, Offline/PWA, Migração/dados, Caos/resiliência, i18n.
 
-| _secao | evidência | 
+| _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
 
 Coverage v8 threshold (medido 62,1/57,9/68,7/59,6; travado 60/55/66/57 — ratchet baixo porque componentes 3D/gráfico têm pouca cobertura unitária; subir é dívida nomeada, não escondida). Frescor: dados de exemplo fictícios com `EXAMPLE_DATA_REVIEWED_AT` + validade de revisão de 180 dias + workflow agendado. innerHTML: ausente (React). Monolito: maior componente 369 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n, cobertura de componentes. Não declarado impecável.

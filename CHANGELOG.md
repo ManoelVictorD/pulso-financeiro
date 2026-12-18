@@ -1,5 +1,10 @@
 # Changelog — Pulso Financeiro
 
+## [Não lançado]
+
+### Adicionado
+- Elevações ESP-01–21 aplicadas (2026-12-18): molde universal de especialistas, catálogo de boas práticas por disciplina, release fechada com SBOM/atestação, acessibilidade de teclado e transversal de repositório.
+
 ## 1.0.0 — 2026-12-10
 
 - Lançamento: campo 3D da carteira (Three.js, WebGPU com fallback WebGL2 real),
