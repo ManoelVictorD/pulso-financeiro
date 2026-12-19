@@ -7,6 +7,10 @@
 
 **Ao vivo:** https://manoelvictord.github.io/pulso-financeiro/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-1440.png)
+
 ## A dor (validada — 6 perguntas)
 
 1. **Quem paga:** o pequeno investidor (pessoa física com carteira de ações, FIIs e ETFs) que
