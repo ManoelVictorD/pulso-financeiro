@@ -66,3 +66,14 @@ inventado nesta passada focada em layout.
 | AUD-07 full-stack integração | PASSA (mantido) | Fluxo principal intacto na captura local. |
 | AUD-08 arsenal/referências | PASSA (mantido) | Correção segue A149 (matriz de larguras) sem molde novo. |
 | AUD-09 cético independente | PASSA | Re-medição pós-correção nas 5 larguras contra o erro nomeado; nenhum culpado fora de contêiner rolável. |
+
+## Varredura semanal 2026-12-21 — AUD-03 UX/navegação (AUD-06 sem superfície de servidor)
+
+Base auditada: HEAD `b7231b061c2e` (snapshot sincronizado com o remoto
+antes da passada; evidência da mecânica semanal 06:41). Percurso
+executado de verdade, defeito corrigido na raiz com regressão nomeada.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-03 UX/navegação/responsivo | PASSA | Percurso do usuário exercitado em 3 viewports (390/768/1440, build servido localmente, Chromium headless, screenshots olhados): HTTP 200, overflow 0px, console 0 erros, 26 elementos interativos, foco de teclado visível (outline sólido 3px) por skip-link, segmented controls, select de ativo e sliders; cliques reais em Tamanho = peso/performance, Limpar seleção e métricas de risco, sliders de prazo/aporte/taxa exercitados com a projeção reagindo. Defeitos reais achados e corrigidos: botões do segmented control e select com 37px e sliders com 16px de altura de toque; agora min-height 44px em `src/index.css`, regressão em `tests/regressao-aud03-toque-2026-12-21.test.ts` e re-medição sem nenhum alvo abaixo de 40px. |
+| AUD-06 back-end/API/dados/segurança | PASSA | Sem servidor: a superfície de dados é a importação local de CSV da carteira, exercitada por leitura e suíte — validação Zod antes do estado (ticker alfanumérico até 12, quantidade/preço finitos positivos com teto, 200 linhas/200 KB, ticker repetido recusado, número pt-BR estrito, erro genérico sem vazar conteúdo do arquivo), nada sai para rede. Nenhum defeito encontrado nesta superfície; suíte completa verde (63 testes com a regressão nova). |

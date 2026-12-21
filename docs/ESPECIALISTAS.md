@@ -84,3 +84,18 @@ Matriz disciplina × repo zerada: A/V = aplicado nesta elevação e/ou verificad
 ### Testes (matriz de camadas)
 
 Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/visual/axe/teclado/performance/carga/fuzz/mutação/property-based/segurança SAST/SCA/DAST/secret/frescor conforme superfície); camada sem superfície = N/A justificado na matriz acima. Frente adversarial por IA automatizada no CI onde há superfície de IA/MCP/RAG; sem IA = N/A por superfície inexistente. Nenhum teste pulado; ambiente ausente falha alto.
+
+## Varredura semanal 2026-12-21 — AUD-03 (HEAD `b7231b061c2e`)
+
+- **Referência:** mecânica semanal 06:41 reprovou AUD-03 com evidência
+  amarrada a HEAD anterior ao push da frente 05:30; snapshot
+  sincronizado para `b7231b061c2e` antes da passada. AUD-06 sem
+  superfície de servidor neste repo estático.
+- **Decisão:** exercer de verdade o percurso nos 3 viewports (toque
+  nos segmented controls e sliders, foco de teclado, estados,
+  screenshots olhados) e conferir a superfície de dados local
+  (importação CSV validada por Zod, sem rede).
+- **Evidência:** defeitos reais de alvo de toque corrigidos na raiz
+  (37px/16px viraram min-height 44px em `src/index.css`), regressão
+  em `tests/regressao-aud03-toque-2026-12-21.test.ts`, re-medição sem
+  alvo abaixo de 40px, vereditos em `docs/AUDITORIA-ESPECIALIZADA.md`.
