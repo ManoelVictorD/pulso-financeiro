@@ -172,7 +172,6 @@ h1{letter-spacing:-.03em}
    estreito, sem cortar conteúdo. */
 .hero > * { min-width: 0; }
 .seg { flex-wrap: wrap; max-width: 100%; }
-.seg button { min-height: 44px; }
 .hero-desc, .eyebrow, h1 { overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .app { padding: 16px 12px 40px; }
