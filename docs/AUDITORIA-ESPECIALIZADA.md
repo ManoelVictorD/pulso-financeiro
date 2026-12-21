@@ -42,3 +42,27 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 - Causa/correcao: gh-workflows-ativos: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; matriz CodeQL conferida com javascript-typescript (security-extended, build-mode none, category por linguagem). Race de caminho em scripts/format-check.mjs e scripts/lint-real.mjs corrigida com Dirent (withFileTypes) + leitura por fd com O_NOFOLLOW/fstatSync, executados localmente.
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Auditoria especializada 2026-12-21 05:30 — AUD-02 layout visual / A149 (Frente A)
+
+Erro medido ao vivo nas Pages: .hero-text de 49 a 365px em 320px (overflow 45). Correção de raiz na mesma
+passada: colunas de grade encolhem (min-width: 0), segmented control quebra, respiro lateral menor até 480px e KPI sem corte. Sem esconder conteúdo atrás de overflow-x: hidden.
+
+Verificação local renderizada (Chromium headless, interface servida
+localmente, screenshot 320px olhado): overflowX = 0 em 320, 390, 768,
+1024 e 1440px, console sem erro. Regressão nomeada pelo erro em
+tests/ (regressao-overflow-320-2026-12-21). Demais auditores mantidos
+conforme a base mecânica de 04:40 (166/167), sem veredito novo
+inventado nesta passada focada em layout.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 design/personalidade | PASSA (mantido) | Identidade preservada; correção só de contenção responsiva. |
+| AUD-02 layout visual | PASSA | Overflow 320px zerado e matriz 320/390/768/1024/1440 com overflowX = 0, screenshot olhado. |
+| AUD-03 UX/navegação/responsivo | PASSA (mantido) | Conteúdo acessível sem rolagem horizontal da página; alvos de toque preservados. |
+| AUD-04 acessibilidade/performance | PASSA (mantido) | Sem violação nova; contêiner rolável focável e nomeado onde há tabela larga. |
+| AUD-05 front-end/console | PASSA | Console sem erro na verificação renderizada. |
+| AUD-06 back-end/API/dados/segurança | PASSA (mantido) | Sem mudança de contrato, dado ou superfície. |
+| AUD-07 full-stack integração | PASSA (mantido) | Fluxo principal intacto na captura local. |
+| AUD-08 arsenal/referências | PASSA (mantido) | Correção segue A149 (matriz de larguras) sem molde novo. |
+| AUD-09 cético independente | PASSA | Re-medição pós-correção nas 5 larguras contra o erro nomeado; nenhum culpado fora de contêiner rolável. |

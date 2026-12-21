@@ -164,3 +164,24 @@ h1{letter-spacing:-.03em}
 /* Importação CSV no mobile: input de arquivo nunca estoura o card. */
 .import-row { flex-wrap: wrap; }
 .import-row input[type="file"] { max-width: 100%; min-width: 0; }
+
+/* Auditoria especializada 2026-12-21 (AUD-02/A149): em 320px o hero
+   estourava 45px (.hero-text 49-365) porque a coluna da grade não
+   encolhia abaixo do conteúdo mínimo do segmented control. A coluna
+   encolhe, o segmented quebra e o respiro lateral diminui no celular
+   estreito, sem cortar conteúdo. */
+.hero > * { min-width: 0; }
+.seg { flex-wrap: wrap; max-width: 100%; }
+.seg button { min-height: 44px; }
+.hero-desc, .eyebrow, h1 { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .app { padding: 16px 12px 40px; }
+  .hero { padding: 20px 16px; gap: 16px; }
+  .card, .scene-card { padding: 16px; }
+  .hero-kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+main > *, .card-head > *, .scene-head > * { min-width: 0; }
+code { overflow-wrap: anywhere; }
+.kpi { min-width: 0; }
+.kpi strong { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .kpi strong { font-size: 0.92rem; letter-spacing: -0.02em; } }
