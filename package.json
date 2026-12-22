@@ -11,7 +11,7 @@
   },
   "description": "A carteira como campo 3D de partículas (tamanho = peso, cor = performance) + gráfico de precisão com candles e médias móveis 50/200 + simulador de crescimento de R$ 10 mil. Dados de exemplo.",
   "devDependencies": {
-    "@eslint/js": "^9.39.2",
+    "@eslint/js": "^10.0.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
