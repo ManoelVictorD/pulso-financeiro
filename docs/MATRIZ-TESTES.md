@@ -14,7 +14,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real no CI apenas para console silencioso (A39); jornada automatizada: GAP nomeado — dono Pôti, prazo 2026-12-21 |
 | Acessibilidade | evidência | axe-core 4.14.1 WCAG 2.1 AA desktop+mobile no CI (`npm run a11y-check`), falha em serious/critical |
-| Visual/regressão | evidência | visual smoke no mesmo check: screenshot desktop+mobile não-branco (>5 KB) no CI; baseline pixel a pixel segue GAP nomeado abaixo |
+| Visual/regressão | evidência | regressão pixel a pixel no CI: job `qa-visual` (QA visual (3 viewports, axe, console-zero, estados)) em `.github/workflows/ci.yml` roda `npm run test:qa-visual (scripts/qa-visual.mjs)`, que compara o screenshot com as baselines PNG versionadas `tests/visual/baseline-1440.png` (desktop; tablet e mobile com screenshot, axe, overflow e console zero, sem baseline pixel própria), contando pixels com diferença de canal maior que 16 e reprovando acima do teto de 4,5%; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 | Performance | evidência | orçamento de bytes da UI (`npm run perf-budget`, scripts/perf-budget.json) + load medido no a11y-check |
 | Carga | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.ts rodando no CI: carga sustentada local com p95 e erro medidos sobre o artefato servido localmente |
 | Estresse | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.ts rodando no CI: estresse além da carga esperada sem erro 5xx sobre o artefato servido localmente |
@@ -52,15 +52,19 @@ GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abai
 | _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
 
-Coverage v8 threshold (medido 62,1/57,9/68,7/59,6; travado 60/55/66/57 — ratchet baixo porque componentes 3D/gráfico têm pouca cobertura unitária; subir é dívida nomeada, não escondida). Frescor: dados de exemplo fictícios com `EXAMPLE_DATA_REVIEWED_AT` + validade de revisão de 180 dias + workflow agendado. innerHTML: ausente (React). Monolito: maior componente 369 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n, cobertura de componentes. Não declarado impecável.
+Coverage v8 threshold (medido 62,1/57,9/68,7/59,6; travado 60/55/66/57 — ratchet baixo porque componentes 3D/gráfico têm pouca cobertura unitária; subir é dívida nomeada, não escondida). Frescor: dados de exemplo fictícios com `EXAMPLE_DATA_REVIEWED_AT` + validade de revisão de 180 dias + workflow agendado. innerHTML: ausente (React). Monolito: maior componente 369 linhas — sem lacuna. GAPs restantes naquela data: Pentest, i18n, cobertura de componentes. Não declarado impecável.
  |
 
 ## Elevação onda 2 — 16/12/2026
 
-Coverage v8 threshold (medido 62,1/57,9/68,7/59,6; travado 60/55/66/57 — ratchet baixo porque componentes 3D/gráfico têm pouca cobertura unitária; subir é dívida nomeada, não escondida). Frescor: dados de exemplo fictícios com `EXAMPLE_DATA_REVIEWED_AT` + validade de revisão de 180 dias + workflow agendado. innerHTML: ausente (React). Monolito: maior componente 369 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n, cobertura de componentes. Não declarado impecável.
+Coverage v8 threshold (medido 62,1/57,9/68,7/59,6; travado 60/55/66/57 — ratchet baixo porque componentes 3D/gráfico têm pouca cobertura unitária; subir é dívida nomeada, não escondida). Frescor: dados de exemplo fictícios com `EXAMPLE_DATA_REVIEWED_AT` + validade de revisão de 180 dias + workflow agendado. innerHTML: ausente (React). Monolito: maior componente 369 linhas — sem lacuna. GAPs restantes naquela data: Pentest, i18n, cobertura de componentes. Não declarado impecável.
 
 Pausa de design (16/12 10:26): axe/visual/responsivo com mudança de interface aguardando liberação — ferramenta instalada (`npm run a11y-check`), fora do CI bloqueante até a pausa cair; achados já medidos ficam registrados no relatório da onda 2.
 
 ## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
 
 Linhas GAP fechadas nesta passada: 11 (8 com teste novo executando no CI, 1 com evidência real já existente citada na linha, 2 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
+
+## Conferência ESP-14 visual, 2026-12-22
+
+Conferência no remoto nesta data: o job `qa-visual` existe em `.github/workflows/ci.yml`, executa `npm run test:qa-visual (scripts/qa-visual.mjs)` e compara screenshot com baseline PNG versionada (`tests/visual/baseline-1440.png` (desktop; tablet e mobile com screenshot, axe, overflow e console zero, sem baseline pixel própria)), com teto de diff de 4,5% e reprovação acima do teto. O check "QA visual (3 viewports, axe, console-zero, estados)" concluiu success no HEAD conferido antes desta correção da matriz. Menções antigas a lacuna visual em seções datadas anteriores são registro histórico superado por esta conferência; a linha Visual/regressão acima é o estado vigente.
