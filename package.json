@@ -5,7 +5,7 @@
     "echarts": "^6.1.0",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
-    "three": "^0.182.0",
+    "three": "^0.187.0",
     "zod": "^4.3.4",
     "zustand": "^5.0.8"
   },
@@ -18,7 +18,7 @@
     "@types/node": "^24.19.4",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
-    "@types/three": "^0.182.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^5.1.2",
     "@vitest/coverage-v8": "4.1.12",
     "axe-core": "4.14.1",
