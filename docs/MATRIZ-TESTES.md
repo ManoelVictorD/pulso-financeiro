@@ -12,7 +12,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Integração | evidência | testes de integração/fluxo na suíte do CI |
 | Contrato/API | evidência | schema/validação de entrada testados na suíte |
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
-| E2E/UI | evidência | navegador real no CI apenas para console silencioso (A39); jornada automatizada: GAP nomeado — dono Pôti, prazo 2026-12-21 |
+| E2E/UI | GAP nomeado | navegador real no CI com evidência parcial: o job `qa-visual` envia um CSV inválido e reprova se o texto de erro não aparecer na tela (estado erro em `scripts/qa-visual.json`) e o job `console` (Console silencioso (A39)) interage com slider, botões e linha da tabela sem assert do resultado. GAP nomeado: jornada feliz completa em navegador real, importar CSV válido e conferir carteira e análise na tela, ainda sem teste com assert; dono Pôti, prazo 2026-12-29 |
 | Acessibilidade | evidência | axe-core 4.14.1 WCAG 2.1 AA desktop+mobile no CI (`npm run a11y-check`), falha em serious/critical |
 | Visual/regressão | evidência | regressão pixel a pixel no CI: job `qa-visual` (QA visual (3 viewports, axe, console-zero, estados)) em `.github/workflows/ci.yml` roda `npm run test:qa-visual (scripts/qa-visual.mjs)`, que compara o screenshot com as baselines PNG versionadas `tests/visual/baseline-1440.png` (desktop; tablet e mobile com screenshot, axe, overflow e console zero, sem baseline pixel própria), contando pixels com diferença de canal maior que 16 e reprovando acima do teto de 4,5%; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 | Performance | evidência | orçamento de bytes da UI (`npm run perf-budget`, scripts/perf-budget.json) + load medido no a11y-check |
@@ -47,7 +47,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abaixo).
+GAPs abertos nesta data: 1 (E2E/UI, jornada feliz completa em navegador real; dono Pôti, prazo 2026-12-29). Correção pós-verificação cética de 2026-12-22: a declaração anterior de nenhum GAP aberto contradizia a linha E2E/UI da tabela acima, com prazo vencido em 2026-12-21, e foi corrigida nesta data; a resolução ESP-14 de 2026-12-21 segue registrada na seção abaixo.
 
 | _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
@@ -68,3 +68,6 @@ Linhas GAP fechadas nesta passada: 11 (8 com teste novo executando no CI, 1 com 
 ## Conferência ESP-14 visual, 2026-12-22
 
 Conferência no remoto nesta data: o job `qa-visual` existe em `.github/workflows/ci.yml`, executa `npm run test:qa-visual (scripts/qa-visual.mjs)` e compara screenshot com baseline PNG versionada (`tests/visual/baseline-1440.png` (desktop; tablet e mobile com screenshot, axe, overflow e console zero, sem baseline pixel própria)), com teto de diff de 4,5% e reprovação acima do teto. O check "QA visual (3 viewports, axe, console-zero, estados)" concluiu success no HEAD conferido antes desta correção da matriz. Menções antigas a lacuna visual em seções datadas anteriores são registro histórico superado por esta conferência; a linha Visual/regressão acima é o estado vigente.
+## Correção pós-verificação cética, 2026-12-22
+
+A verificação cética da passada ESP-08 a ESP-14 apontou contradição nesta matriz: a linha E2E/UI mantinha GAP nomeado com prazo vencido em 2026-12-21 enquanto a declaração logo abaixo da tabela dizia nenhum GAP aberto. Conferência no remoto nesta data: o job `qa-visual` de `.github/workflows/ci.yml` roda `npm run test:qa-visual` e o estado erro de `scripts/qa-visual.json` envia CSV inválido com assert do texto de erro na tela; o job `console` roda `scripts/console-check.mjs`, que interage com slider, botões de modo e risco e linha da tabela, mas só reprova por mensagem no console, sem assert do resultado da interação. Os dois checks concluíram success no HEAD conferido antes desta correção. Isso é evidência parcial de E2E, não a jornada feliz completa: importar CSV válido em navegador real e conferir carteira e análise na tela segue sem teste com assert. Decisão registrada: o GAP de E2E/UI continua aberto e nomeado, com dono Pôti e prazo 2026-12-29, e a declaração de GAPs abertos passou a refletir esse 1 item aberto. Nenhum GAP foi apagado sem prova e nenhuma conformidade integral é declarada com GAP aberto.
