@@ -328,9 +328,25 @@ try {
     confereConsole();
     await page.context().close();
   }
+  if (estados.sucesso) {
+    // Jornada feliz completa (resolucao ESP-14, 2026-12-23): importar
+    // CSV valido em navegador real e conferir carteira e analise na tela.
+    const page = await abrePagina(VIEWPORTS[0]);
+    const confereConsole = escutaConsole(page, "sucesso");
+    await page.goto(url, { waitUntil: "load", timeout: 30000 });
+    await esperaChave(page);
+    await executaPassos(page, estados.sucesso.steps);
+    await page.waitForTimeout(600);
+    await assertTextoVisivel(page, estados.sucesso.assertText, "sucesso (jornada feliz)");
+    if (estados.sucesso.assertText2) {
+      await assertTextoVisivel(page, estados.sucesso.assertText2, "sucesso (analise na tela)");
+    }
+    confereConsole();
+    await page.context().close();
+  }
 } finally {
   await browser.close();
   servidor.close();
 }
 if (falhas > 0) { console.error(`QA VISUAL NÃO PASSA: ${falhas} falha(s).`); process.exit(1); }
-console.log("OK: qa-visual — 3 viewports, axe, console-zero, baseline e estados carregando/vazio/erro.");
+console.log("OK: qa-visual: 3 viewports, axe, console-zero, baseline e estados carregando/vazio/erro/sucesso.");

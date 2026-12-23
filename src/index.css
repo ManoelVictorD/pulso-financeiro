@@ -186,3 +186,25 @@ code { overflow-wrap: anywhere; }
 .kpi { min-width: 0; }
 .kpi strong { overflow-wrap: anywhere; }
 @media (max-width: 480px) { .kpi strong { font-size: 0.92rem; letter-spacing: -0.02em; } }
+
+/* Cores forcadas (ESP-16, 2026-12-23): estado, foco e selecao
+   nunca dependem so da paleta propria. Cores do sistema, borda
+   e peso de fonte distinguem cada estado real da interface. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, .table-scroll, .btn-ghost, .btn-primary { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  .seg-active, .row-selected { background: Highlight;
+    color: HighlightText; border: 2px solid Highlight; font-weight: bold; }
+  input, select, textarea, .field-inline { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText; border: 1px solid CanvasText; }
+  .kpi, .hero, .hero-sub, .hero-desc, .hero-kpis, .kpi-label, .card, .scene-card, .card-head, .scene-badges { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .import-errors { border: 2px solid Highlight; font-weight: bold; }
+  ::selection { background: Highlight; color: HighlightText; }
+}

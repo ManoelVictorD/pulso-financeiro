@@ -21,6 +21,17 @@
         }
       ],
       "assertText": "Nenhum ativo válido no arquivo"
+    },
+    "sucesso": {
+      "steps": [
+        {
+          "upload": "input[type='file']",
+          "name": "carteira.csv",
+          "content": "ticker;quantidade;preco_medio\nPETR4;100;38,40\nVALE3;50;62,10\nITUB4;200;33,80\n"
+        }
+      ],
+      "assertText": "3 ativos importados",
+      "assertText2": "PETR4"
     }
   },
   "baseline": "tests/visual/baseline-1440.png",
