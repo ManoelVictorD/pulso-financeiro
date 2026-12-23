@@ -3,6 +3,7 @@
 ## [Não lançado]
 
 ### Adicionado
+- Qualidade adaptativa por GPU medida (A169, 2026-12-23): tier define antialias, pixelRatio, particulas e uso de WebGPU, com benchmark de frame time, movimento reduzido estatico e fallback visivel sem WebGL.
 - Elevações ESP-01–21 aplicadas (2026-12-18): molde universal de especialistas, catálogo de boas práticas por disciplina, release fechada com SBOM/atestação, acessibilidade de teclado e transversal de repositório.
 
 ## 1.0.0 — 2026-12-10

@@ -22,6 +22,15 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { ASSETS, mulberry32, particleSizeForWeight, performanceColor, priceSeries } from "../lib/data";
 import { totalReturn } from "../lib/finance";
 import { usePulseStore } from "../lib/store";
+import {
+  MonitorQualidadeAdaptativa,
+  classificaGpuTier,
+  movimentoReduzido,
+  particulasDoTier,
+  perfilQualidadeAdaptativa,
+  pixelRatioDoTier,
+  sondaSinaisGpu,
+} from "../lib/gpu-quality";
 
 type RendererKind = "webgpu" | "webgl2";
 
@@ -61,7 +70,10 @@ export default function PulseScene() {
   const selectAsset = usePulseStore((s) => s.selectAsset);
   const sceneMode = usePulseStore((s) => s.sceneMode);
   const [graphics] = useState<GraphicsProbe>(() => probeGraphics());
-  const noWebGL = !graphics.webgl2;
+  // Tier de GPU medido (A169): software ou GPU fraca degrada a cena;
+  // sem WebGL, fallback visivel com tabela e KPIs dos mesmos dados.
+  const [tierInicial] = useState(() => classificaGpuTier(sondaSinaisGpu()));
+  const noWebGL = !graphics.webgl2 || tierInicial === "sem-webgl";
   const [noWebGLState, setNoWebGLState] = useState(false);
   const [rendererKind, setRendererKind] = useState<RendererKind | null>(null);
   const [webgpuTried, setWebgpuTried] = useState(false);
@@ -80,6 +92,8 @@ export default function PulseScene() {
     let renderer: THREE.WebGLRenderer | null = null;
     let controls: OrbitControls | null = null;
 
+    const perfil = perfilQualidadeAdaptativa(tierInicial);
+    const reduzido = movimentoReduzido();
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#0f0a18");
     const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
@@ -90,6 +104,7 @@ export default function PulseScene() {
     scene.add(group);
     const hitMeshes: THREE.Mesh[] = [];
     const pulses: { mat: THREE.PointsMaterial; base: number; phase: number; amp: number }[] = [];
+    const aglomerados: { geo: THREE.BufferGeometry; base: number }[] = [];
     const centers = new Map<string, THREE.Vector3>();
 
     ASSETS.forEach((asset, index) => {
@@ -97,7 +112,9 @@ export default function PulseScene() {
       const ret = totalReturn(series);
       const center = clusterCenter(index, ASSETS.length);
       centers.set(asset.ticker, center);
-      const count = Math.round(40 + asset.weight * 9);
+      // Fracao do tier igual para todos: a proporcao peso/particulas fica.
+      const baseCount = Math.round(40 + asset.weight * 9);
+      const count = baseCount;
       const rand = mulberry32(asset.seed * 7 + 3);
       const positions = new Float32Array(count * 3);
       const spread = 3.5 + asset.weight * 0.35;
@@ -111,6 +128,7 @@ export default function PulseScene() {
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geo.setDrawRange(0, particulasDoTier(baseCount, perfil));
       const color = new THREE.Color(performanceColor(ret));
       const mat = new THREE.PointsMaterial({
         color,
@@ -121,6 +139,7 @@ export default function PulseScene() {
         depthWrite: false,
       });
       const points = new THREE.Points(geo, mat);
+      aglomerados.push({ geo, base: baseCount });
       points.userData.ticker = asset.ticker;
       group.add(points);
       pulses.push({
@@ -173,6 +192,7 @@ export default function PulseScene() {
     }
     const bgGeo = new THREE.BufferGeometry();
     bgGeo.setAttribute("position", new THREE.BufferAttribute(bgPos, 3));
+    bgGeo.setDrawRange(0, particulasDoTier(260, perfil));
     const bg = new THREE.Points(
       bgGeo,
       new THREE.PointsMaterial({ color: "#6d5a8f", size: 0.5, transparent: true, opacity: 0.55 }),
@@ -206,14 +226,29 @@ export default function PulseScene() {
     };
 
     const clock = new THREE.Clock();
-    const animate = () => {
-      const t = clock.getElapsedTime();
-      group.rotation.y = t * 0.02;
-      for (const p of pulses) {
-        p.mat.size = p.base * (1 + p.amp * Math.sin(t * 2 + p.phase));
+    // Benchmark de frame time (A169): ajusta pixelRatio e particulas.
+    const monitor = new MonitorQualidadeAdaptativa(tierInicial, (tier) => {
+      const novoPerfil = perfilQualidadeAdaptativa(tier);
+      renderer?.setPixelRatio(pixelRatioDoTier(novoPerfil, window.devicePixelRatio));
+      bgGeo.setDrawRange(0, particulasDoTier(260, novoPerfil));
+      for (const item of aglomerados) {
+        item.geo.setDrawRange(0, particulasDoTier(item.base, novoPerfil));
       }
-      ring.rotation.x = Math.PI / 2 + Math.sin(t * 0.8) * 0.15;
-      ring.rotation.y = t * 0.3;
+    });
+    let ultimoFrame = performance.now();
+    const animate = () => {
+      const agora = performance.now();
+      monitor.registrarFrame(agora - ultimoFrame);
+      ultimoFrame = agora;
+      const t = clock.getElapsedTime();
+      // Movimento reduzido ou tier baixo: campo estatico, dado igual.
+      const animar = !reduzido && perfil.rotacaoAutomatica;
+      group.rotation.y = animar ? t * 0.02 : 0;
+      for (const p of pulses) {
+        p.mat.size = animar ? p.base * (1 + p.amp * Math.sin(t * 2 + p.phase)) : p.base;
+      }
+      ring.rotation.x = Math.PI / 2 + (animar ? Math.sin(t * 0.8) * 0.15 : 0);
+      ring.rotation.y = animar ? t * 0.3 : 0;
       updateRing();
       if (controls) controls.update();
       if (renderer) renderer.render(scene, camera);
@@ -229,11 +264,11 @@ export default function PulseScene() {
       let kind: RendererKind = "webgl2";
       try {
         const nav = navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } };
-        if (nav.gpu && !graphics.software) {
+        if (nav.gpu && !graphics.software && tierInicial === "alto") {
           const adapter = await nav.gpu.requestAdapter();
           if (adapter) {
             const mod = await import("three/webgpu");
-            const gpuRenderer = new mod.WebGPURenderer({ canvas: document.createElement("canvas"), antialias: true });
+            const gpuRenderer = new mod.WebGPURenderer({ canvas: document.createElement("canvas"), antialias: perfil.antialias });
             await gpuRenderer.init();
             if (!disposed) {
               renderer = gpuRenderer as unknown as THREE.WebGLRenderer;
@@ -249,16 +284,20 @@ export default function PulseScene() {
       }
       if (disposed) return;
       if (!renderer) {
-        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        renderer = new THREE.WebGLRenderer({ antialias: perfil.antialias, powerPreference: perfil.tier === "baixo" ? "low-power" : "high-performance" });
         kind = "webgl2";
       }
       setRendererKind(kind);
       setWebgpuTried(true);
       const w = container.clientWidth || 800;
       const h = container.clientHeight || 480;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(pixelRatioDoTier(perfil, window.devicePixelRatio));
+      renderer.shadowMap.enabled = perfil.sombras;
       renderer.setSize(w, h);
       container.appendChild(renderer.domElement);
+      renderer.domElement.addEventListener("webglcontextlost", () => {
+        if (!disposed) setNoWebGLState(true);
+      });
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       controls = new OrbitControls(camera, renderer.domElement);
@@ -327,7 +366,7 @@ export default function PulseScene() {
       if (cleanupRef.current) cleanupRef.current();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [noWebGL, graphics]);
+  }, [noWebGL, graphics, tierInicial]);
 
   const failed = noWebGL || noWebGLState;
 
@@ -345,10 +384,11 @@ export default function PulseScene() {
             {failed ? "3D indisponível" : rendererKind === "webgpu" ? "WebGPU" : webgpuTried ? "WebGL2 (fallback)" : "WebGL2"}
           </span>
           <span className="badge badge-mode">{sceneMode === "peso" ? "Modo: peso" : "Modo: performance"}</span>
+          <span className="badge" data-gpu-tier={tierInicial}>Qualidade da GPU: {tierInicial}</span>
         </div>
       </div>
       {failed ? (
-        <div className="scene-fallback" role="status">
+        <div className="scene-fallback" role="status" data-fallback-sem-webgl="true" data-gpu-tier={tierInicial}>
           <p>
             <strong>Seu navegador não oferece WebGL2.</strong> O campo 3D não pode ser desenhado aqui —
             mas nada se perde: a tabela de ativos, os KPIs de risco, o gráfico de candles e o simulador
