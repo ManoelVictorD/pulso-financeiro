@@ -10,9 +10,9 @@ describe("App", () => {
     expect(screen.getByText("Campo da carteira")).toBeTruthy();
     expect(screen.getByText("Gráfico de precisão")).toBeTruthy();
     expect(screen.getByText("Quanto R$ 10 mil viram?")).toBeTruthy();
-    expect(screen.getByText("Carteira, ativo por ativo")).toBeTruthy();
+    expect(screen.getByText("Carteira: ativo por ativo")).toBeTruthy();
     expect(screen.getByText("Traga a sua carteira")).toBeTruthy();
-    expect(screen.getByText(/Risco, /)).toBeTruthy();
+    expect(screen.getByText(/Risco: /)).toBeTruthy();
   });
 
   it("mostra o disclaimer de dados de exemplo", () => {
