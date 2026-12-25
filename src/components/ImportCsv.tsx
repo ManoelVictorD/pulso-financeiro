@@ -56,7 +56,7 @@ export default function ImportCsv() {
           <h2>Traga a sua carteira</h2>
           <p className="muted">
             Importe um CSV com <code>ticker;quantidade;preco_medio</code>. O arquivo é lido só no seu
-            navegador — nada é enviado a servidor nenhum.
+            navegador, nada é enviado a servidor nenhum.
           </p>
         </div>
         <button type="button" className="btn-ghost" onClick={downloadTemplate}>
@@ -87,7 +87,7 @@ export default function ImportCsv() {
       )}
       {!result && !lendo && (
         <p className="muted" data-estado="vazio">
-          Nenhuma carteira importada ainda — a de exemplo continua no resumo. Importe um CSV para
+          Nenhuma carteira importada ainda, a de exemplo continua no resumo. Importe um CSV para
           ver os seus ativos aqui.
         </p>
       )}
@@ -103,7 +103,7 @@ export default function ImportCsv() {
               <ul className="import-list">
                 {result.rows.map((r) => (
                   <li key={r.ticker}>
-                    {r.ticker} — {r.quantity} × {formatBRL(r.avgPrice)} = {formatBRL(r.quantity * r.avgPrice)}
+                    {r.ticker}, {r.quantity} × {formatBRL(r.avgPrice)} = {formatBRL(r.quantity * r.avgPrice)}
                   </li>
                 ))}
               </ul>

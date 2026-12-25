@@ -16,7 +16,7 @@ export default function AssetTable() {
     <section className="card" aria-label="Tabela da carteira">
       <div className="card-head">
         <div>
-          <h2>Carteira — ativo por ativo</h2>
+          <h2>Carteira: ativo por ativo</h2>
           <p className="muted">Os mesmos dados do campo 3D, em texto. Clique numa linha para ver o detalhe.</p>
         </div>
       </div>
@@ -64,7 +64,7 @@ export default function AssetTable() {
       </div>
       <p className="muted small">
         Dados de exemplo (curvas-tipo determinísticas, ver <code>src/lib/data.ts</code>). Para usar a sua
-        carteira real, importe um CSV abaixo — nada sai do seu navegador.
+        carteira real, importe um CSV abaixo, nada sai do seu navegador.
       </p>
     </section>
   );

@@ -51,7 +51,7 @@ export default function App() {
             <span className="hero-sub">sinta o risco da sua carteira</span>
           </h1>
           <p className="hero-desc">
-            Extrato e planilha não mostram o risco — mostram números parados. Aqui a carteira vira um
+            Extrato e planilha não mostram o risco, mostram números parados. Aqui a carteira vira um
             campo vivo: cada ativo é um aglomerado de partículas. <strong>Quanto maior, maior o peso.
             Quanto mais vermelho, pior a performance.</strong> Se um ativo está grande e vermelho, o
             risco está concentrado onde dói.
@@ -113,14 +113,14 @@ export default function App() {
 
       <footer className="footer">
         <p>
-          <strong>Pulso Financeiro</strong> — dashboard de exemplo, 100% local: nenhum dado sai do seu
+          <strong>Pulso Financeiro</strong>, dashboard de exemplo, 100% local: nenhum dado sai do seu
           navegador, não há conta, servidor, cookie nem rastreador. Os preços são curvas-tipo
           determinísticas (dados fictícios, ver <code>src/lib/data.ts</code>); nada aqui é recomendação
           de investimento. Rentabilidade passada não garante rentabilidade futura.
         </p>
         <p className="muted small">
           Inspirado no padrão visual de dashboards 3D de mercado (Aurum Singularity, FSELX Silicon
-          Pulse) — referência de padrão, sem cópia de código ou marca. Código aberto (MIT).
+          Pulse), referência de padrão, sem cópia de código ou marca. Código aberto (MIT).
         </p>
       </footer>
     </div>

@@ -38,7 +38,7 @@ export default function PrecisionChart() {
         borderColor: "#3d2a55",
         textStyle: { color: "#f3eefa" },
         valueFormatter: (v: unknown) =>
-          typeof v === "number" ? `R$ ${v.toFixed(2)}` : String(v ?? "—"),
+          typeof v === "number" ? `R$ ${v.toFixed(2)}` : String(v ?? "-"),
       },
       legend: {
         data: ["Candles", "MM50", "MM200"],
@@ -115,7 +115,7 @@ export default function PrecisionChart() {
           >
             {ASSETS.map((a) => (
               <option key={a.ticker} value={a.ticker}>
-                {a.ticker} — {a.name}
+                {a.ticker}, {a.name}
               </option>
             ))}
           </select>

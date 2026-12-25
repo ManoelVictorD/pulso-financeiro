@@ -33,7 +33,7 @@ export default function AssetDetail() {
     ret !== null && ret < -0.05
       ? "Pulso fraco: este ativo puxou a carteira para baixo no ano. Verifique se o peso dele combina com o risco que você aceita."
       : vol !== null && vol > 0.35
-        ? "Pulso acelerado: oscila muito — o preço se move forte nos dois sentidos. Peso pequeno aqui é prudência, não medo."
+        ? "Pulso acelerado: oscila muito, o preço se move forte nos dois sentidos. Peso pequeno aqui é prudência, não medo."
         : ret !== null && ret > 0.1
           ? "Pulso forte: puxou a carteira para cima no ano. Confira se a alta veio de fundamento ou só de um bom momento do setor."
           : "Pulso estável: oscila pouco e anda perto do lugar. É o tipo de ativo que segura a carteira quando os outros balançam.";

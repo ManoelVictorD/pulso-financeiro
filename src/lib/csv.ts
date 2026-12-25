@@ -92,7 +92,7 @@ export function parsePortfolioCsv(text: string): CsvImportResult {
     };
   }
   if (lines.length - 1 > MAX_CSV_ROWS) {
-    errors.push(`O arquivo tem mais de ${MAX_CSV_ROWS} linhas — só as ${MAX_CSV_ROWS} primeiras foram lidas.`);
+    errors.push(`O arquivo tem mais de ${MAX_CSV_ROWS} linhas, só as ${MAX_CSV_ROWS} primeiras foram lidas.`);
   }
   const seen = new Set<string>();
   for (const line of lines.slice(1, 1 + MAX_CSV_ROWS)) {

@@ -64,7 +64,7 @@ export default function RiskPanel() {
     <section className="card" aria-label="Métricas de risco">
       <div className="card-head">
         <div>
-          <h2>Risco — {asset.ticker}</h2>
+          <h2>Risco: {asset.ticker}</h2>
           <p className="muted">
             {asset.name} · {asset.sector} · peso {asset.weight}% na carteira de exemplo
           </p>
@@ -88,13 +88,13 @@ export default function RiskPanel() {
         <Metric label="Retorno no ano" value={formatPct(ret)} hint="último / primeiro preço − 1" />
         <Metric label="Volatilidade (a.a.)" value={formatPct(vol)} hint="desvio-padrão diário × √252" />
         <Metric label="Maior drawdown" value={formatPct(dd)} hint="maior queda do pico ao vale" />
-        <Metric label="Beta vs BOVA11" value={b === null ? "—" : b.toFixed(2)} hint="1,00 = anda com o índice" />
-        <Metric label="Sharpe (a.a.)" value={sh === null ? "—" : sh.toFixed(2)} hint="retorno por unidade de risco" />
+        <Metric label="Beta vs BOVA11" value={b === null ? "-" : b.toFixed(2)} hint="1,00 = anda com o índice" />
+        <Metric label="Sharpe (a.a.)" value={sh === null ? "-" : sh.toFixed(2)} hint="retorno por unidade de risco" />
       </div>
 
       <div className="portfolio-strip">
         <span>
-          Carteira de exemplo — retorno no ano <strong>{formatPct(pRet)}</strong>
+          Carteira de exemplo, retorno no ano <strong>{formatPct(pRet)}</strong>
         </span>
         <span>
           volatilidade <strong>{formatPct(pVol)}</strong>
@@ -103,15 +103,15 @@ export default function RiskPanel() {
           drawdown <strong>{formatPct(pDd)}</strong>
         </span>
         <span>
-          beta <strong>{pBeta === null ? "—" : pBeta.toFixed(2)}</strong>
+          beta <strong>{pBeta === null ? "-" : pBeta.toFixed(2)}</strong>
         </span>
         <span className="muted">
           Destaque: {riskView} ={" "}
-          <strong>{riskView === "beta" ? (highlight === null ? "—" : (highlight as number).toFixed(2)) : formatPct(highlight as number | null)}</strong>
+          <strong>{riskView === "beta" ? (highlight === null ? "-" : (highlight as number).toFixed(2)) : formatPct(highlight as number | null)}</strong>
         </span>
       </div>
       <p className="muted small">
-        Volatilidade alta não é "ruim" sozinha — é o preço da oscilação. Drawdown é o que dói: quanto a
+        Volatilidade alta não é "ruim" sozinha, é o preço da oscilação. Drawdown é o que dói: quanto a
         carteira já caiu do pico. Beta acima de 1 amplifica o índice, para cima e para baixo.
       </p>
     </section>

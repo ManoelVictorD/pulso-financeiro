@@ -390,8 +390,7 @@ export default function PulseScene() {
       {failed ? (
         <div className="scene-fallback" role="status" data-fallback-sem-webgl="true" data-gpu-tier={tierInicial}>
           <p>
-            <strong>Seu navegador não oferece WebGL2.</strong> O campo 3D não pode ser desenhado aqui —
-            mas nada se perde: a tabela de ativos, os KPIs de risco, o gráfico de candles e o simulador
+            <strong>Seu navegador não oferece WebGL2.</strong> O campo 3D não pode ser desenhado aqui, mas nada se perde: a tabela de ativos, os KPIs de risco, o gráfico de candles e o simulador
             abaixo usam os mesmos dados e continuam funcionando.
           </p>
         </div>

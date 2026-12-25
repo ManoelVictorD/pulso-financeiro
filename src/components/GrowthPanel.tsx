@@ -39,7 +39,7 @@ export default function GrowthPanel() {
         borderColor: "#3d2a55",
         textStyle: { color: "#f3eefa" },
         valueFormatter: (v: unknown) =>
-          typeof v === "number" ? formatBRL(v) : String(v ?? "—"),
+          typeof v === "number" ? formatBRL(v) : String(v ?? "-"),
       },
       grid: { left: 8, right: 56, top: 12, bottom: 28, containLabel: true },
       xAxis: {
@@ -137,8 +137,8 @@ export default function GrowthPanel() {
 
       <div ref={chartRef} className="chart chart-short" role="img" aria-label="Gráfico de crescimento do investimento ao longo do tempo" />
       <p className="muted small">
-        Projeção didática com taxa fixa de {(rate * 100).toFixed(2).replace(".", ",")}% a.a. — o padrão é o
-        CDI (13,75% a.a., valor de exemplo). Investimento real oscila; rentabilidade passada não garante
+        Projeção didática com taxa fixa de {(rate * 100).toFixed(2).replace(".", ",")}% a.a. o padrão é o
+        CDI (13,75% a.a. valor de exemplo). Investimento real oscila; rentabilidade passada não garante
         rentabilidade futura. Total investido no período: {formatBRL(invested)}.
       </p>
     </section>

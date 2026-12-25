@@ -172,12 +172,12 @@ export function growthSeries(
 
 /** Formatação brasileira — nunca usa locale do navegador sem fallback. */
 export function formatBRL(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "-";
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 export function formatPct(value: number | null, digits = 1): string {
-  if (value === null || !Number.isFinite(value)) return "—";
+  if (value === null || !Number.isFinite(value)) return "-";
   return `${(value * 100).toLocaleString("pt-BR", {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
