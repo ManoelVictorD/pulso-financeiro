@@ -103,3 +103,29 @@ Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `af94c0a6f413` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as oito práticas: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão com valores estimados próprios do repo, pré-mortem com 5 causas com mitigação e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição, e teste de porta falsa com hipótese, limiar prévio, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada de 2026-12-30, práticas novas ESP-08 a ESP-14 (A196)
+
+Base relida no remoto antes da edição: `51fbdce709162de723720972de630affbee88fb9`. Produto em questão:
+visualização de risco da carteira de investimentos em campo de partículas. Vereditos desta passada, só destas sete práticas:
+
+| Prática | Veredito |
+| --- | --- |
+| ESP-08 | N/A |
+| ESP-09 | N/A |
+| ESP-10 | N/A |
+| ESP-11 | N/A |
+| ESP-12 | PASSA |
+| ESP-13 | PASSA |
+| ESP-14 | PASSA |
+
+Risco de carteira nasce da interação entre série de preços, taxa livre de risco e janela de média, e o modelo de pares cruza os três: série em alta, em queda e oscilando, taxa livre de risco em três patamares e período de média móvel curto e longo. O oráculo exige volatilidade nunca negativa, drawdown entre zero e um, Sharpe finito quando há variação e média móvel com o comprimento da série, sem número inventado quando a série é curta demais. Par inviável declarado: período de média maior que a série não gera caso de aceite, porque a função devolve nulo nas posições sem janela e o teste registra isso como fronteira, não como falha. O docs/DESKTOP.md é molde, não binário: não existe aplicativo macOS assinado neste repositório, nem dispositivo, rota servida ou processo residente, a carteira vive no navegador. Por isso hardened runtime, suporte de dispositivo, método HTTP e queima de orçamento são N/A nomeados, com decisão e gatilho no SLO. Carteira é dado financeiro pessoal, e o sigilo após encerrar o uso, incluindo CSV importado, cópia exportada e aparelho compartilhado, ficou no PRIVACY.md.
+
+A análise de causa raiz ficou operacional no SECURITY.md, com registro
+semeado pela correção confirmada de 2026-12-25 e processo de padrão,
+busca de semelhante da mesma classe e atualização do processo. O teste
+novo desta passada roda na suíte do repositório e mede a cobertura de
+pares em vez de apenas afirmar que ela existe. Fonte das práticas:
+baseline A196, com Apple Developer Documentation, NCSC, Google SRE
+Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
+LGPD artigo 47 e NIST SP 800-142.
