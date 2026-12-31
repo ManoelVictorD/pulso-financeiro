@@ -129,3 +129,31 @@ pares em vez de apenas afirmar que ela existe. Fonte das práticas:
 baseline A196, com Apple Developer Documentation, NCSC, Google SRE
 Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
 LGPD artigo 47 e NIST SP 800-142.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+Quem sente o risco da carteira nesta tela pode decidir aporte pelo
+que o gráfico mostra. Captura de QA que engole a falha em silêncio
+aprova tela errada, e tela errada aqui vira dinheiro no lugar errado.
+As sete práticas foram conferidas hoje contra esse caminho.
+
+- ESP-15, N/A: a interface não usa imagem de conteúdo; o favicon é
+  SVG e o único PNG é baseline visual, buscados em `index.html`,
+  `src/` e `public/`.
+- ESP-16, PASSA: página única com título descritivo próprio no
+  `index.html`; a seleção de ativo na tabela não é vista separada e
+  nenhum título carrega posição de carteira.
+- ESP-17, PASSA: as cinco capturas silenciosas do QA visual, estilo
+  de estabilização, fontes, espera de texto, espera de sumiço e
+  navegação do estado de erro, viraram aviso nomeado em
+  `scripts/qa-visual.mjs`; o conferidor de links justifica o arquivo
+  ilegível.
+- ESP-18, PASSA: `.env.example` criado com QA, fuzz e teste de
+  elevação sem valor real; `.gitignore` já barrava `.env` e variantes
+  com exceção do exemplo.
+- ESP-19, PASSA: dependency review só em pull request, SHA completo e
+  `fail-on-severity: high` no `ci.yml`.
+- ESP-20, PASSA: `docs/SLO.md` chama pessoa só com leitura de risco
+  invertida no ar e correção ou retirada ao alcance.
+- ESP-21, N/A: concentração e risco são cálculo determinístico sobre
+  o CSV importado; não há treino nem modelo servido em `src/lib/`.

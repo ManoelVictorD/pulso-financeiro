@@ -17,3 +17,14 @@ acima do limiar na janela longa e na curta ao mesmo tempo, janela curta
 perto de um doze avos da longa, chamado imediato só para queima rápida
 e tarefa para queima lenta, com precisão, cobertura e tempos de
 detecção e rearme medidos.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+O pulso chama uma pessoa quando o cálculo publicado estiver errado a
+ponto de inverter a leitura de risco, por exemplo concentração
+mostrando diversificação ou perda aparecendo como ganho, com a página
+no ar para quem decide aporte. A ação é corrigir e republicar, ou
+retirar até corrigir. CSV que o usuário importou torto, gráfico lento
+com carteira grande e cotação de demonstração vencida não chamam
+ninguém fora de hora: são limite conhecido da ferramenta, tratado em
+horário normal sem fingir urgência que não existe.
